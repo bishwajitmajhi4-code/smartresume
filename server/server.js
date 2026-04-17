@@ -39,6 +39,9 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/', (req, res) => {
   res.json({ status: 'ok', message: 'Smart Resume Analyzer API v1.0' });
 });
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', uptime: process.uptime() });
+});
 
 // API Routes
 app.use('/api/auth', authRoutes);
